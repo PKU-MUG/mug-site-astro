@@ -1,0 +1,29 @@
+---
+import Board from '@components/leaderboard/Board.astro'
+import SimpleGridLayout from '@layouts/SimpleGridLayout.astro'
+import GroupNav from '@components/wmc/GroupNav.astro'
+import config, { rankings } from '@/data/wmc/003/config'
+import csvRaw from '@/data/wmc/003/data.csv?raw'
+
+export function getStaticPaths() {
+    const boards = rankings(csvRaw)
+    return config.groups.map(group => ({
+        params: { group },
+        props: { group, data: boards[group], slots: config.slots[group] },
+    }))
+}
+
+const { group, data, slots } = Astro.props
+const title = `${config.title} ${group} 组预选赛排行榜`
+---
+
+<SimpleGridLayout title={title}>
+    <Board title={title} data={data} />
+    {!data.length && <p class="text-center py-4 text-black/60 dark:text-white/60">暂无预选成绩</p>}
+    <GroupNav edition={config.slug} activeGroup={group} groups={config.groups} />
+    <p class="text-center py-4 text-black/60 dark:text-white/60">
+        {group === 'C' ? '前 2 名进入决赛，奖励按预选排名发放。' :
+            group === 'B' && !config.finalized ? '前 16 名晋级。预选结束后，将从本榜移除 A 组前 8 名选手。' :
+            `前 ${slots} 名晋级。`}
+    </p>
+</SimpleGridLayout>
