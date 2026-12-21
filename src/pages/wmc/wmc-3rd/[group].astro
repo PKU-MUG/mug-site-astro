@@ -9,21 +9,17 @@ export function getStaticPaths() {
     const boards = rankings(csvRaw)
     return config.groups.map(group => ({
         params: { group },
-        props: { group, data: boards[group], slots: config.slots[group] },
+        props: { group, data: boards[group] },
     }))
 }
 
-const { group, data, slots } = Astro.props
-const title = `${config.title} ${group} 组预选赛排行榜`
+const { group, data } = Astro.props
 ---
 
-<SimpleGridLayout title={title}>
-    <Board title={title} data={data} />
-    {!data.length && <p class="text-center py-4 text-black/60 dark:text-white/60">暂无预选成绩</p>}
+<SimpleGridLayout title={`${config.title} 预选结果`}>
+    <Board
+        title={`${config.title} ${group} 组预选赛结果`}
+        data={data}
+    />
     <GroupNav edition={config.slug} activeGroup={group} groups={config.groups} />
-    <p class="text-center py-4 text-black/60 dark:text-white/60">
-        {group === 'C' ? '前 2 名进入决赛，奖励按预选排名发放。' :
-            group === 'B' && !config.finalized ? '前 16 名晋级。预选结束后，将从本榜移除 A 组前 8 名选手。' :
-            `前 ${slots} 名晋级。`}
-    </p>
 </SimpleGridLayout>
