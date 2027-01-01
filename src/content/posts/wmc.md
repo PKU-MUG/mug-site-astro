@@ -11,3 +11,5 @@ PKU 舞萌DX校内赛。
 
 - [WMC 1st](/wmc/wmc-1st/A/)
 - [WMC 2nd](/wmc/wmc-2nd/A/)
+
+- [WMC 3rd](/wmc/wmc-3rd/A/)

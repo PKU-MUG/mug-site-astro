@@ -1,0 +1,25 @@
+---
+import Board from '@components/leaderboard/Board.astro'
+import SimpleGridLayout from '@layouts/SimpleGridLayout.astro'
+import GroupNav from '@components/wmc/GroupNav.astro'
+import config, { rankings } from '@/data/wmc/003/config'
+import csvRaw from '@/data/wmc/003/data.csv?raw'
+
+export function getStaticPaths() {
+    const boards = rankings(csvRaw)
+    return config.groups.map(group => ({
+        params: { group },
+        props: { group, data: boards[group] },
+    }))
+}
+
+const { group, data } = Astro.props
+---
+
+<SimpleGridLayout title={`${config.title} 预选结果`}>
+    <Board
+        title={`${config.title} ${group} 组预选赛结果`}
+        data={data}
+    />
+    <GroupNav edition={config.slug} activeGroup={group} groups={config.groups} />
+</SimpleGridLayout>
